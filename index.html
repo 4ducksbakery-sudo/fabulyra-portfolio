@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fabulyra — AI Creative Studio</title>
+<meta name="claude:search" content="Портфолио AI-креативной студии Fabulyra в стиле модного журнала: глубокий бордовый, молочный и приглушённое золото, крупная антиква и асимметричные развороты. Посетитель листает рубрики — предметная AI-съёмка украшений, дизайн для маркетплейсов, AI-видео и анимация, визуалы брендов — и открывает страницы проектов. Похоже на сайт креативного агентства или editorial-журнал.">
+<meta name="description" content="Fabulyra — AI Creative Studio: предметная съёмка, дизайн для маркетплейсов, AI-видео и визуальные концепции для брендов.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="Fabulyra — на главную"><b>Fabu<i>lyra</i></b><span>AI Creative Studio</span></a>
+    <nav class="nav" id="nav" aria-label="Разделы"></nav>
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Меню" hidden>
+  <div class="menu-top">
+    <a class="logo" href="#home"><b>Fabu<i>lyra</i></b></a>
+    <button class="menu-x" id="menuX" aria-label="Закрыть меню">×</button>
+  </div>
+  <ol id="menuList"></ol>
+  <div class="menu-foot" id="menuFoot"></div>
+</div>
+
+<main id="app" tabindex="-1">
+  <section class="hero"><div class="wrap"><div><h1>Fabu<i>lyra</i></h1></div></div></section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap" id="ftr"></div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Просмотр изображения">
+  <img id="lbImg" alt="">
+  <button class="x" id="lbX" aria-label="Закрыть">×</button>
+  <button class="pv" id="lbP" aria-label="Предыдущее фото">‹</button>
+  <button class="nx" id="lbN" aria-label="Следующее фото">›</button>
+  <div class="cnt" id="lbC"></div>
+</div>
+
+<script src="js/settings.js"></script>
+<script src="js/projects.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
