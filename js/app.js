@@ -1,12 +1,43 @@
 /* =====================================================================
    ЛОГИКА САЙТА FABULYRA
-   Этот файл обычно менять не нужно: тексты — в settings.js,
-   работы — в projects.js.
+   Этот файл менять не нужно. Проекты, контакты и тексты редактируются
+   в панели управления (адрес сайта /admin) и хранятся в папке content.
    ===================================================================== */
-{
+(async () => {
 const S = window.SITE || {};
 const SECS = window.SECTIONS || [];
-const P = (window.PROJECTS || []).filter(p => p && p.id && p.section);
+let P = [];
+
+/* ---------- загрузка содержимого из папки content ---------- */
+const TR = {а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'c',ч:'ch',ш:'sh',щ:'sch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya'};
+const slug = t => String(t || '').toLowerCase().split('').map(c => TR[c] ?? c).join('').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'project';
+const str = v => (typeof v === 'string' ? v.trim() : '');
+async function loadContent(){
+  const get = u => fetch(u, {cache:'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null);
+  const [site, ...secs] = await Promise.all(['content/site.json', ...SECS.map(s => 'content/' + s.key + '.json')].map(get));
+  if(site){
+    if(str(site.heroLine)) S.heroLine = site.heroLine;
+    if(str(site.manifesto)) S.manifesto = site.manifesto;
+    const a = site.about || {}, sa = S.about = Object.assign({}, S.about);
+    if(str(a.name)) sa.name = a.name;
+    if(str(a.role)) sa.role = a.role;
+    if(str(a.photo)) sa.photo = a.photo;
+    if(str(a.text)) sa.paragraphs = a.text.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
+    if(Array.isArray(site.tools)) sa.tools = site.tools.map(str).filter(Boolean);
+    if(site.contacts) S.contacts = Object.assign({}, S.contacts, site.contacts);
+  }
+  const used = new Set();
+  secs.forEach((d, i) => (d && Array.isArray(d.projects) ? d.projects : []).forEach(pr => {
+    if(!pr || !str(pr.title)) return;
+    let id = slug(pr.title), k = 2; while(used.has(id)) id = slug(pr.title) + '-' + k++;
+    used.add(id);
+    P.push(Object.assign({}, pr, {
+      id, section: SECS[i].key,
+      images: (Array.isArray(pr.images) ? pr.images : []).map(x => typeof x === 'string' ? x : (x && x.image)).filter(Boolean),
+      text: pr.text || pr.description || ''
+    }));
+  }));
+}
 const app = document.getElementById('app');
 const hdr = document.getElementById('hdr');
 
@@ -17,7 +48,7 @@ const sec = k => SECS.find(s => s.key === k);
 const tl = s => `${esc(s.title[0])} <i>${esc(s.title[1] || '')}</i>`;
 const tlPlain = s => s.title.join(' ');
 const paras = t => String(t || '').split(/\n\s*\n/).filter(Boolean).map(x => `<p>${esc(x)}</p>`).join('');
-const img = (src, alt, cls) => `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async"${cls ? ` class="${cls}"` : ''} onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'note',textContent:'Файл не найден: '+this.getAttribute('src'),style:'position:absolute;inset:auto 12px 12px;'}))">`;
+const img = (src, alt, cls) => `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async"${cls ? ` class="${cls}"` : ''} onerror="this.style.visibility='hidden'">`;
 
 function embed(url){
   if(!url) return '';
@@ -41,7 +72,7 @@ function contacts(){
 }
 function contactList(){
   const cs = contacts();
-  if(!cs.length) return `<ul class="clist">${['Telegram','E-mail','Behance'].map(k => `<li class="empty"><div><span class="k">${k}</span><span class="v">появится здесь</span><span></span></div></li>`).join('')}</ul><p class="note" style="margin-top:14px">Контакты заполняются в файле js/settings.js</p>`;
+  if(!cs.length) return '';
   return `<ul class="clist">${cs.map(c => `<li><a href="${esc(c.h)}" target="_blank" rel="noopener"><span class="k">${esc(c.k)}</span><span class="v">${esc(c.v)}</span><span class="ar">↗</span></a></li>`).join('')}</ul>`;
 }
 
@@ -102,7 +133,7 @@ function home(){
 
   <section class="sec"><div class="wrap">
     <div class="sec-h rv"><div><span class="label">Избранное</span><h2>Selected <i>works</i></h2></div>
-    <p>${feat.length ? 'Избранные проекты из всех направлений студии.' : 'Здесь появятся избранные работы студии. Отметьте проект в файле projects.js как featured: true — и он окажется на этой странице.'}</p></div>
+    <p>${feat.length ? 'Избранные проекты из всех направлений студии.' : 'Новые работы студии скоро появятся здесь.'}</p></div>
     ${featHTML}
   </div></section>
 
@@ -193,7 +224,7 @@ function aboutPage(){
   const a = S.about || {};
   const photo = a.photo
     ? `<div class="it"><div class="fr">${img(a.photo, a.name || 'Фото')}</div></div>`
-    : `<div class="it ph"><div class="fr"><span class="pn">✦</span><span class="pt">Здесь будет ваше фото</span><span class="ps">settings.js → about.photo</span></div></div>`;
+    : `<div class="it ph"><div class="fr"><span class="pn">✦</span><span class="pt">AI Creative Studio</span><span class="ps">Fabulyra Studio</span></div></div>`;
   return `
   <section class="ph-hero"><div class="wrap">
     <div class="top label"><span>About & contacts</span><span>Fabulyra</span></div>
@@ -206,8 +237,7 @@ function aboutPage(){
       <div class="rv">
         <p class="lead">Fabulyra — <i>AI Creative Studio</i>: визуал для брендов, созданный на стыке арт-дирекшна и нейросетей.</p>
         ${(a.paragraphs || []).map(x => `<p>${esc(x)}</p>`).join('')}
-        <div style="margin-top:36px"><span class="label gold-t">Инструменты</span>
-        ${(a.tools || []).length ? `<div class="tools">${a.tools.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : '<p class="note" style="margin-top:10px">Список инструментов заполняется в файле js/settings.js (about.tools).</p>'}</div>
+        ${(a.tools || []).length ? `<div style="margin-top:36px"><span class="label gold-t">Инструменты</span><div class="tools">${a.tools.map(t => `<span>${esc(t)}</span>`).join('')}</div></div>` : ''}
       </div>
     </div>
     <div class="sec-h rv" style="margin-bottom:30px"><div><span class="label">Услуги</span><h2>What <i>I do</i></h2></div></div>
@@ -215,6 +245,8 @@ function aboutPage(){
   </div>
   ${ctaBlock()}`;
 }
+
+await loadContent();
 
 /* ---------- меню, шапка, подвал ---------- */
 const navItems = [...SECS.map(s => ({h:s.key, t:tlPlain(s), n:s.num, html:tl(s)})), {h:'about', t:'About & Contacts', n:'05', html:'About <i>&amp; Contacts</i>'}];
@@ -296,4 +328,4 @@ function route(){
 }
 window.addEventListener('hashchange', route);
 route();
-}
+})();

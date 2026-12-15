@@ -1,0 +1,17 @@
+# Настройки публикации Fabulyra на Netlify.
+# Сайт не требует сборки: Netlify публикует файлы как есть из корня репозитория.
+[build]
+  publish = "."
+
+# Файлы с проектами всегда проверяются на свежесть, чтобы новые работы
+# появлялись сразу после публикации из панели.
+[[headers]]
+  for = "/content/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Панель управления не должна попадать в поисковики.
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

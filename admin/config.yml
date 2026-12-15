@@ -1,0 +1,135 @@
+# =====================================================================
+#  Настройки панели управления Fabulyra (Decap CMS)
+#  ЕДИНСТВЕННОЕ, что нужно поменять: имя пользователя GitHub в строке repo.
+#  Секретных ключей в этом файле нет и быть не должно.
+# =====================================================================
+
+backend:
+  name: github
+  repo: ВАШ-GITHUB-ЛОГИН/fabulyra-portfolio   # ← замените ВАШ-GITHUB-ЛОГИН
+  branch: main                                # ветка репозитория
+  commit_messages:
+    update: "Панель: обновлено «{{slug}}»"
+    uploadMedia: "Панель: загружен файл {{path}}"
+    deleteMedia: "Панель: удалён файл {{path}}"
+
+locale: ru
+
+# Куда сохраняются загруженные фото и видео
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+
+  # ---------------- Портфолио ----------------
+  - name: portfolio
+    label: Портфолио
+    label_singular: Раздел
+    description: Выберите раздел, чтобы добавить, изменить, удалить или переставить проекты. Порядок в списке = порядок на сайте.
+    editor:
+      preview: false
+    files:
+
+      - name: product
+        label: "№ 01 · AI Product Photography"
+        file: content/product.json
+        fields:
+          - label: Проекты
+            name: projects
+            label_singular: проект
+            widget: list
+            add_to_top: true
+            collapsed: true
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Название, name: title, widget: string }
+              - label: Категория
+                name: category
+                widget: select
+                options: [Украшения, Бижутерия, Предметы]
+                required: false
+              - { label: Короткая подпись, name: subtitle, widget: string, required: false, hint: "Например: Предметная съёмка" }
+              - { label: Описание проекта, name: text, widget: text, required: false, hint: "Задача и подход. Пустая строка начинает новый абзац." }
+              - { label: Год, name: year, widget: string, required: false }
+              - { label: Обложка, name: cover, widget: image, required: false, choose_url: false, hint: "Главное фото проекта. JPG или WebP, до ~500 КБ." }
+              - label: Фотографии проекта
+                name: images
+                label_singular: фото
+                widget: list
+                required: false
+                field: { label: Фото, name: image, widget: image, choose_url: false }
+              - { label: "Featured — показать на главной", name: featured, widget: boolean, default: false, required: false }
+
+      - name: marketplace
+        label: "№ 02 · Marketplace Design"
+        file: content/marketplace.json
+        fields:
+          - &projects
+            label: Проекты
+            name: projects
+            label_singular: проект
+            widget: list
+            add_to_top: true
+            collapsed: true
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Название, name: title, widget: string }
+              - { label: Короткая подпись, name: subtitle, widget: string, required: false }
+              - { label: Описание проекта, name: text, widget: text, required: false, hint: "Задача и подход. Пустая строка начинает новый абзац." }
+              - { label: Год, name: year, widget: string, required: false }
+              - { label: Обложка, name: cover, widget: image, required: false, choose_url: false, hint: "Главное фото проекта. JPG или WebP, до ~500 КБ." }
+              - label: Фотографии проекта
+                name: images
+                label_singular: фото
+                widget: list
+                required: false
+                field: { label: Фото, name: image, widget: image, choose_url: false }
+              - { label: "Видеофайл (короткий, до ~20 МБ)", name: video, widget: file, required: false, choose_url: false }
+              - { label: "Или ссылка на видео", name: videoLink, widget: string, required: false, hint: "YouTube, Rutube, Vimeo. Для VK Видео — адрес из кода для вставки." }
+              - { label: "Вертикальное видео (9:16)", name: vertical, widget: boolean, default: false, required: false }
+              - { label: "Featured — показать на главной", name: featured, widget: boolean, default: false, required: false }
+
+      - name: video
+        label: "№ 03 · AI Video & Animation"
+        file: content/video.json
+        fields:
+          - *projects
+
+      - name: brand
+        label: "№ 04 · Brand Visuals"
+        file: content/brand.json
+        fields:
+          - *projects
+
+  # ---------------- Тексты и контакты ----------------
+  - name: settings
+    label: Тексты и контакты
+    editor:
+      preview: false
+    files:
+      - name: site
+        label: Главная, «Обо мне» и контакты
+        file: content/site.json
+        fields:
+          - { label: "Фраза под названием на главной", name: heroLine, widget: text, required: false }
+          - { label: "Манифест студии (большая цитата)", name: manifesto, widget: text, required: false }
+          - label: Обо мне
+            name: about
+            widget: object
+            fields:
+              - { label: Имя, name: name, widget: string, required: false }
+              - { label: Роль, name: role, widget: string, required: false }
+              - { label: Фото, name: photo, widget: image, required: false, choose_url: false }
+              - { label: Текст о себе, name: text, widget: text, required: false, hint: "Пустая строка начинает новый абзац." }
+          - { label: "Инструменты (через запятую)", name: tools, widget: list, required: false, hint: "Например: Midjourney, Runway, Photoshop" }
+          - label: Контакты
+            name: contacts
+            widget: object
+            hint: Пустые поля на сайте не показываются.
+            fields:
+              - { label: "Telegram (ник без @)", name: telegram, widget: string, required: false }
+              - { label: E-mail, name: email, widget: string, required: false }
+              - { label: "WhatsApp (номер цифрами, с 7)", name: whatsapp, widget: string, required: false }
+              - { label: "Behance (полная ссылка)", name: behance, widget: string, required: false }
+              - { label: "Instagram (ник без @)", name: instagram, widget: string, required: false }
+              - { label: "VK (полная ссылка)", name: vk, widget: string, required: false }
