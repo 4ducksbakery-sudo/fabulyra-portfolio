@@ -6,7 +6,7 @@
 
 backend:
   name: github
-  repo: ВАШ-GITHUB-ЛОГИН/fabulyra-portfolio   # ← замените ВАШ-GITHUB-ЛОГИН
+  repo: 4ducksbakery-sudo/fabulyra-portfolio   # ← замените ВАШ-GITHUB-ЛОГИН
   branch: main                                # ветка репозитория
   commit_messages:
     update: "Панель: обновлено «{{slug}}»"
