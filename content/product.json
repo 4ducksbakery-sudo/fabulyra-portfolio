@@ -1,3 +1,13 @@
 {
-  "projects": []
+  "projects": [
+    {
+      "title": "Lip Gloss — Beauty Campaign",
+      "subtitle": "AI Beauty Advertising",
+      "text": "Рекламный визуал блеска для губ. Концепция beauty-съёмки с акцентом на продукт и образ модели.",
+      "year": "2026",
+      "cover": "/images/uploads/3a950d4103b5954db62ebac21ebc353e_5dcab355-f10d-4db3-977e-bd41522ae158.jpg",
+      "images": [],
+      "featured": true
+    }
+  ]
 }
