@@ -3,6 +3,7 @@
   "projects": [
     {
       "title": "Lip Gloss — Beauty Campaign",
+      "category": "Предметы",
       "subtitle": "AI Beauty Advertising",
       "text": "Рекламная beauty-серия: визуалы косметического продукта, помады и образа модели.",
       "year": "2026",
@@ -32,6 +33,7 @@
     },
     {
       "title": "Cosmetics — Beauty Campaign",
+      "category": "Предметы",
       "subtitle": "AI Skincare Product Photography",
       "text": "Серия рекламных визуалов для косметики: уходовые средства, текстуры и предметная beauty-съёмка.",
       "year": "2026",
