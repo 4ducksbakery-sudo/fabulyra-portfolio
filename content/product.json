@@ -42,6 +42,20 @@
         "/images/uploads/04_product_family.jpg"
       ],
       "featured": false
+    },
+    {
+      "title": "Fine Jewelry — Emerald Collection",
+      "subtitle": "AI Fine Jewelry Editorial",
+      "text": "Ювелирная editorial-серия с изумрудными украшениями. Игра драгоценных оттенков, фактур бархата и шёлка, света и элегантной композиции.",
+      "year": "2026",
+      "cover": "/images/uploads/Изумрудный комплект на бархате.png",
+      "images": [
+        "/images/uploads/Изумрудная элегантность в мягком свете (1).png",
+        "/images/uploads/Изумрудная роскошь на черном шелке.png",
+        "/images/uploads/91fd7ddf7db442160dc907cf19c976a5_ba634594-1d81-450e-9c60-c0dd303d619f.jpg",
+        "/images/uploads/089c0b1dd0723f168ffb631275fa9bdd_845e7a25-939d-4873-8923-d3b5a619cd9f.jpg"
+      ],
+      "featured": false
     }
   ]
 }
