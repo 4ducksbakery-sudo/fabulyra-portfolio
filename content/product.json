@@ -1,3 +1,4 @@
+
 {
   "projects": [
     {
@@ -8,6 +9,21 @@
       "cover": "/images/uploads/3a950d4103b5954db62ebac21ebc353e_5dcab355-f10d-4db3-977e-bd41522ae158.jpg",
       "images": [],
       "featured": true
+    },
+    {
+      "title": "Costume Jewelry — Editorial Campaign",
+      "category": "Бижутерия",
+      "subtitle": "AI Jewelry Campaign",
+      "text": "Редакционная серия визуалов с акцентом на выразительные украшения, женственные образы и эстетику fashion-съёмки.",
+      "year": "2026",
+      "cover": "/images/uploads/Итерия/Портрет женщины в золотых украшениях.png",
+      "images": [
+        "/images/uploads/Итерия/7176ad7bba68a86aa3941615932767ce_e11c14ae-5a01-4c78-9e3b-129508f74a9e.jpg",
+        "/images/uploads/Итерия/Изображение ChatGPT 20 нояб. 2026 г., 14_36_27.jpg",
+        "/images/uploads/Итерия/Изображение ChatGPT 20 нояб. 2026 г., 14_36_37.jpg",
+        "/images/uploads/Итерия/Элегантный портрет у винтажного автомобиля.png"
+      ],
+      "featured": false
     }
   ]
 }
