@@ -1,3 +1,18 @@
 {
-  "projects": []
+  "projects": [
+    {
+      "title": "Saint Petersburg — Fashion Editorial",
+      "subtitle": "AI Fashion Campaign",
+      "text": "Fashion-история в атмосфере Санкт-Петербурга. Бордовое пальто, архитектура старого города, выразительные образы и эстетика современной fashion-съёмки.",
+      "year": "2026",
+      "cover": "/images/uploads/Fashion Editorial/Бордовый шаг под золотым куполом.png",
+      "images": [
+        "/images/uploads/Fashion Editorial/Бордовый шерстяной силуэт с руками за спиной.png",
+        "/images/uploads/Fashion Editorial/Бургундское пальто у старинных стен.png",
+        "/images/uploads/Fashion Editorial/Винное пальто в старинном кресле.png",
+        "/images/uploads/Fashion Editorial/Модный портрет в бордовом пальто.png"
+      ],
+      "featured": true
+    }
+  ]
 }
