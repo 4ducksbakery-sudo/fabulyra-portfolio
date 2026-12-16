@@ -1,5 +1,4 @@
 
-
 {
   "projects": [
     {
@@ -28,6 +27,19 @@
         "/images/uploads/Итерия/Изображение ChatGPT 20 нояб. 2026 г., 14_36_27.jpg",
         "/images/uploads/Итерия/Изображение ChatGPT 20 нояб. 2026 г., 14_36_37.jpg",
         "/images/uploads/Итерия/Элегантный портрет у винтажного автомобиля.png"
+      ],
+      "featured": false
+    },
+    {
+      "title": "Cosmetics — Beauty Campaign",
+      "subtitle": "AI Skincare Product Photography",
+      "text": "Серия рекламных визуалов для косметики: уходовые средства, текстуры и предметная beauty-съёмка.",
+      "year": "2026",
+      "cover": "/images/uploads/01_face_cream_closeup.jpg",
+      "images": [
+        "/images/uploads/02_hydrating_toner.jpg",
+        "/images/uploads/03_gentle_cleansing_gel.jpg",
+        "/images/uploads/04_product_family.jpg"
       ],
       "featured": false
     }
